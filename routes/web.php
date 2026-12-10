@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\CategoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,4 +32,43 @@ Route::get('/master-items/view/{kode}', [App\Http\Controllers\MasterItemsControl
 Route::get('/master-items/delete/{id}', [App\Http\Controllers\MasterItemsController::class, 'delete']);
 
 
-Route::get('/master-items/update-random-data', [App\Http\Controllers\MasterItemsController::class, 'updateRandomData']);
+/// route menggunakna prefix name untuk di url 
+// Route::prefix('category')->name('category.')->group(function () {
+
+//     Route::get('/', [CategoryController::class, 'index'])
+//         ->name('index');
+
+//     Route::get('/create', [CategoryController::class, 'create'])
+//         ->name('create');
+
+//     Route::post('/', [CategoryController::class, 'store'])
+//         ->name('store');
+
+// });
+
+Route::get('/category', [CategoryController::class, 'index'])
+    ->name('category.index');
+
+Route::get('/category/create', [CategoryController::class, 'create'])
+    ->name('category.create');
+
+Route::get('/category/export/excel', [CategoryController::class, 'exportExcel'])
+    ->name('category.export.excel');
+
+Route::post('/category', [CategoryController::class, 'store'])
+    ->name('category.store');
+
+Route::get('/category/{category}', [CategoryController::class, 'show'])
+    ->name('category.show');
+
+Route::get('/category/{category}/print', [CategoryController::class, 'print'])
+    ->name('category.print');
+
+Route::get('/category/{category}/edit', [CategoryController::class, 'edit'])
+    ->name('category.edit');
+
+Route::put('/category/{category}', [CategoryController::class, 'update'])
+    ->name('category.update');
+
+Route::delete('/category/{category}', [CategoryController::class, 'destroy'])
+    ->name('category.destroy');
